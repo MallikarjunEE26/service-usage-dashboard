@@ -4,3 +4,5 @@ frontend/dist/
 backend/target/
 .env
 *.log
+
+.idea/
