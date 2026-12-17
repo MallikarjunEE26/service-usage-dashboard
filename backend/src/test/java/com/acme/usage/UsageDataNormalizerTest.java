@@ -1,0 +1,4 @@
+package com.acme.usage;
+import org.junit.jupiter.api.Test;import java.time.*;import java.util.*;import static org.junit.jupiter.api.Assertions.*;
+class UsageDataNormalizerTest {UsageRecord r(String d,String s,Integer p,double c){return new UsageRecord(LocalDate.parse(d),s,"r",1,0,p,c,List.of());}@Test void normalizesAnomaliesAndSorts(){var n=new UsageDataNormalizer().normalize(List.of(r("2026-10-12","payments-api",2,3),r("2026-10-12","payments-api",2,3),r("2026-10-09","search",2,-130.28),r("2026-10-05","media-resize",null,1)));assertEquals(3,n.size());assertEquals(130.28,n.stream().filter(x->x.service().equals("search")).findFirst().orElseThrow().cost_usd());assertTrue(n.stream().filter(x->x.service().equals("search")).findFirst().orElseThrow().qualityFlags().contains("negative-cost-corrected"));assertNull(n.get(0).p95_ms());assertEquals("2026-10-05",n.get(0).date().toString());}}
+
